@@ -225,6 +225,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .bubble{bottom:calc(76px + env(safe-area-inset-bottom))!important;left:12px!important}
 }
 </style>
+<style>.qbox{max-height:88vh;overflow-y:auto}.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}.qhead .qk{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#C8A97E;font-weight:600;line-height:1.4}.qbox .qh{margin:16px 0 10px}.qfoot{margin-top:18px}.qskip{display:block;margin-top:12px;text-align:center;font-size:14px;color:#C8A97E;text-decoration:underline;text-underline-offset:3px}.qback{margin-top:10px}#tgbar{background:#13212a;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}#tgbar>div{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#tgbar b{font-weight:600}#tgbar span{color:#C9D3D8;flex:1 1 320px}#tgbar a{color:#7FC8F0;font-weight:600;white-space:nowrap}#tgbar button{background:none;border:0;color:#C9D3D8;font-size:20px;cursor:pointer;margin-left:auto;padding:0 4px}@media(max-width:640px){#tgbar span{display:none}#tgbar>div{padding:8px 14px}}</style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -349,54 +350,65 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <div class="fab"><a href="https://wa.me/79046486597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%D0%A5%D0%BE%D1%82%D0%B5%D0%BB%28%D0%B0%29%20%D0%B1%D1%8B%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D0%BC%20VAINERVISA." target="_blank" rel="noopener" class="fw" aria-label="Написать в WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"></path></svg></a><a href="https://t.me/vain2020" target="_blank" rel="noopener" class="ft" aria-label="Написать в Telegram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4 20-7z"></path></svg></a><a href="https://www.instagram.com/ilya_vainer/" target="_blank" rel="noopener" class="fi" aria-label="Instagram Ильи Вайнера"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFFFF"/></svg></a></div>
 
 
-<div class="bubble" id="bubble" role="dialog" aria-label="Подписка на Telegram-канал" style="position: fixed; left: 24px; bottom: 24px; z-index: 50; width: 320px; max-width: calc(100vw - 128px); box-sizing: border-box; background: #1A1917; border: 1px solid rgba(255,255,255,0.14); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.55)">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><strong style="font-weight: 600; font-size: 16px; padding-top: 4px">Новости иммиграции</strong><button data-close-bubble aria-label="Закрыть" style="background: none; border: 0; color: #D2CDC4; font-size: 24px; line-height: 1; width: 44px; height: 44px; margin: -10px -10px 0 0; cursor: pointer">×</button></div>
-<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #D2CDC4">Изменения в программах, новые визы и разборы реальных ситуаций в нашем Telegram-канале.</p>
-<a href="https://t.me/" target="_blank" rel="noopener" style="background: #229ED9; color: #FFFFFF; padding: 13px 18px; font-size: 14px; font-weight: 600; text-align: center">Подписаться на канал</a>
 </div>
-</sc-if>
 
-</div>
-<div class="qwrap" id="quiz" data-cfg='[{"t": "Оформить ВНЖ", "q": "Какую страну вы рассматриваете?", "l": "Страна", "o": ["Испания", "Словения", "Хорватия", "Франция", "Италия", "Португалия", "Черногория", "Сербия", "Другая страна", "Пока не знаю"], "ph": "Например: ваше гражданство и страна, где вы сейчас живёте"}, {"t": "Получить визу", "q": "В какую страну вам нужна виза?", "l": "Виза", "o": ["Шенген", "США", "Великобритания", "Канада", "Южная Корея", "Япония", "Таиланд", "Черногория", "Другая страна", "Пока не знаю"], "ph": "Например: из какой страны планируете подавать документы"}, {"t": "Оформить документы", "q": "Какой документ вам необходим?", "l": "Документ", "o": ["Справка о несудимости", "Документы из России", "Загранпаспорт", "Международный брак", "Банковская карта", "Открытие компании", "Другое", "Пока не знаю"], "ph": "Например: в какой стране вы сейчас находитесь"}, {"t": "Получить гражданство", "q": "Какое гражданство вас интересует?", "l": "Гражданство", "o": ["Армения", "Вануату", "Другое", "Пока не знаю"], "ph": "Например: ваше текущее гражданство"}, {"t": "Подобрать страну для переезда", "q": null, "l": "", "o": [], "ph": "Например: ваше гражданство и что для вас важно при выборе страны"}, {"t": "Другой вопрос", "q": null, "l": "", "o": [], "ph": "Коротко опишите ваш вопрос"}]' hidden role="dialog" aria-label="Бесплатная консультация"><div class="qbox">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p class="qk">Чем мы можем вам помочь?</p></div><button type="button" aria-label="Закрыть" class="qx">×</button></div>
-<div class="qbar st1"><i></i></div>
-<div data-step="1"><h3 class="qh">Выберите, что вам нужно</h3><div class="chips"><button type="button" class="chip" data-s="0">Оформить ВНЖ</button><button type="button" class="chip" data-s="1">Получить визу</button><button type="button" class="chip" data-s="2">Оформить документы</button><button type="button" class="chip" data-s="3">Получить гражданство</button><button type="button" class="chip" data-s="4">Подобрать страну для переезда</button><button type="button" class="chip" data-s="5">Другой вопрос</button></div></div>
-<div data-step="2" hidden><div data-svc="0" hidden><h3 class="qh">Какую страну вы рассматриваете?</h3><div class="chips" data-svc="0"><button type="button" class="chip" data-o>Испания</button><button type="button" class="chip" data-o>Словения</button><button type="button" class="chip" data-o>Хорватия</button><button type="button" class="chip" data-o>Франция</button><button type="button" class="chip" data-o>Италия</button><button type="button" class="chip" data-o>Португалия</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Сербия</button><button type="button" class="chip" data-o>Другая страна</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="1" hidden><h3 class="qh">В какую страну вам нужна виза?</h3><div class="chips" data-svc="1"><button type="button" class="chip" data-o>Шенген</button><button type="button" class="chip" data-o>США</button><button type="button" class="chip" data-o>Великобритания</button><button type="button" class="chip" data-o>Канада</button><button type="button" class="chip" data-o>Южная Корея</button><button type="button" class="chip" data-o>Япония</button><button type="button" class="chip" data-o>Таиланд</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Другая страна</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="2" hidden><h3 class="qh">Какой документ вам необходим?</h3><div class="chips" data-svc="2"><button type="button" class="chip" data-o>Справка о несудимости</button><button type="button" class="chip" data-o>Документы из России</button><button type="button" class="chip" data-o>Загранпаспорт</button><button type="button" class="chip" data-o>Международный брак</button><button type="button" class="chip" data-o>Банковская карта</button><button type="button" class="chip" data-o>Открытие компании</button><button type="button" class="chip" data-o>Другое</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="3" hidden><h3 class="qh">Какое гражданство вас интересует?</h3><div class="chips" data-svc="3"><button type="button" class="chip" data-o>Армения</button><button type="button" class="chip" data-o>Вануату</button><button type="button" class="chip" data-o>Другое</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div></div>
-<div data-step="3" hidden><h3 class="qh">Хотите что-нибудь добавить?</h3><p class="qs">Необязательно — можно сразу продолжить.</p><textarea class="qta" rows="3"></textarea><a href="#" class="qsend" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Продолжить в WhatsApp</a><p class="qs" style="text-align:center">Откроется WhatsApp с готовым сообщением — его можно изменить перед отправкой.</p></div>
-<button class="qback" type="button" hidden>← Назад</button>
-<a class="qskip" target="_blank" rel="noopener" href="https://wa.me/79046486597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%D0%A5%D0%BE%D1%82%D0%B5%D0%BB%28%D0%B0%29%20%D0%B1%D1%8B%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D0%BC%20VAINERVISA.">Пропустить опрос и написать специалисту →</a>
+
+<div class="qwrap" id="quiz" data-mode="main" data-cfg='{"S": [{"t": "Оформить ВНЖ", "q": "Какую страну вы рассматриваете?", "l": "Страна", "o": ["Испания", "Словения", "Хорватия", "Франция", "Италия", "Португалия", "Черногория", "Сербия", "Германия", "Венгрия", "Армения", "Грузия", "Пока не знаю"]}, {"t": "Получить визу", "q": "В какую страну вам нужна виза?", "l": "Виза", "o": ["Шенген", "США", "Великобритания", "Канада", "Южная Корея", "Япония", "Таиланд", "Черногория", "Албания", "Пока не знаю"]}, {"t": "Оформить документы или воспользоваться дополнительными услугами", "q": "Что вам необходимо?", "l": "Услуга", "o": ["Справка о несудимости", "Документы из России", "Загранпаспорт", "Международный брак", "Банковская карта", "Открытие компании", "Пока не знаю"]}, {"t": "Получить гражданство", "q": "Какое гражданство вас интересует?", "l": "Гражданство", "o": ["Армения", "Вануату", "Пока не знаю"]}, {"t": "Подобрать страну для переезда", "q": "Какое у вас гражданство?", "l": "Моё гражданство", "o": ["Россия", "Беларусь", "Казахстан", "Другое"]}, {"t": "Другой вопрос", "q": null, "l": "", "o": []}]}' hidden role="dialog" aria-label="Чем мы можем вам помочь?"><div class="qbox">
+<div class="qhead"><p class="qk">Чем мы можем вам помочь?</p><button type="button" aria-label="Закрыть" class="qx">×</button></div>
+<div data-step="1"><div class="chips"><button type="button" class="chip" data-s="0">Оформить ВНЖ</button><button type="button" class="chip" data-s="1">Получить визу</button><button type="button" class="chip" data-s="2">Оформить документы или воспользоваться дополнительными услугами</button><button type="button" class="chip" data-s="3">Получить гражданство</button><button type="button" class="chip" data-s="4">Подобрать страну для переезда</button><button type="button" class="chip" data-s="5">Другой вопрос</button></div></div>
+<div data-step="2" hidden><div data-svc="0" hidden><h3 class="qh">Какую страну вы рассматриваете?</h3><div class="chips" data-svc="0"><button type="button" class="chip" data-o>Испания</button><button type="button" class="chip" data-o>Словения</button><button type="button" class="chip" data-o>Хорватия</button><button type="button" class="chip" data-o>Франция</button><button type="button" class="chip" data-o>Италия</button><button type="button" class="chip" data-o>Португалия</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Сербия</button><button type="button" class="chip" data-o>Германия</button><button type="button" class="chip" data-o>Венгрия</button><button type="button" class="chip" data-o>Армения</button><button type="button" class="chip" data-o>Грузия</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="1" hidden><h3 class="qh">В какую страну вам нужна виза?</h3><div class="chips" data-svc="1"><button type="button" class="chip" data-o>Шенген</button><button type="button" class="chip" data-o>США</button><button type="button" class="chip" data-o>Великобритания</button><button type="button" class="chip" data-o>Канада</button><button type="button" class="chip" data-o>Южная Корея</button><button type="button" class="chip" data-o>Япония</button><button type="button" class="chip" data-o>Таиланд</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Албания</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="2" hidden><h3 class="qh">Что вам необходимо?</h3><div class="chips" data-svc="2"><button type="button" class="chip" data-o>Справка о несудимости</button><button type="button" class="chip" data-o>Документы из России</button><button type="button" class="chip" data-o>Загранпаспорт</button><button type="button" class="chip" data-o>Международный брак</button><button type="button" class="chip" data-o>Банковская карта</button><button type="button" class="chip" data-o>Открытие компании</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="3" hidden><h3 class="qh">Какое гражданство вас интересует?</h3><div class="chips" data-svc="3"><button type="button" class="chip" data-o>Армения</button><button type="button" class="chip" data-o>Вануату</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="4" hidden><h3 class="qh">Какое у вас гражданство?</h3><div class="chips" data-svc="4"><button type="button" class="chip" data-o>Россия</button><button type="button" class="chip" data-o>Беларусь</button><button type="button" class="chip" data-o>Казахстан</button><button type="button" class="chip" data-o>Другое</button></div></div></div>
+<div class="qfoot"><a href="#" class="qsend" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Продолжить в WhatsApp</a><a class="qskip" href="#" target="_blank" rel="noopener">Написать сразу, без ответов</a><p class="qs" style="text-align:center;margin-top:10px">Откроется WhatsApp с готовым сообщением — его можно изменить перед отправкой.</p><button class="qback" type="button" hidden>← Назад</button></div>
 </div></div>
 <script>
 (function(){
-  var bub=document.getElementById('bubble');
-  if(bub){var bx=bub.querySelector('[data-close-bubble]');if(bx)bx.addEventListener('click',function(){bub.hidden=true;try{localStorage.setItem('vv_bubble','1')}catch(e){}});
-    try{if(localStorage.getItem('vv_bubble'))bub.hidden=true}catch(e){}}
+  var tb=document.getElementById('tgbar');
+  if(tb){try{if(localStorage.getItem('vv_tgbar'))tb.hidden=true}catch(e){}
+    var tx=tb.querySelector('[data-close-tg]');if(tx)tx.addEventListener('click',function(){tb.hidden=true;try{localStorage.setItem('vv_tgbar','1')}catch(e){}})}
   var q=document.getElementById('quiz'); if(!q) return;
-  var S=JSON.parse(q.getAttribute('data-cfg')); var st={step:1,s:-1,o:'',note:''};
+  var C=JSON.parse(q.getAttribute('data-cfg')); var mode=q.getAttribute('data-mode');
+  var W='https://wa.me/79046486597?text=';
   function $(x){return q.querySelector(x)}
+  var st={step:1,s:-1,o:'',ans:{}};
+  function msg(){
+    if(mode==='inner'){
+      var m='Здравствуйте, Илья! Меня интересует '+C.svc+'.';
+      C.qs.forEach(function(x,i){var a=st.ans[i];if(a!=null&&x.o[a][1])m+=' '+x.o[a][1]});
+      return m+' Хотелось бы узнать подробнее об оформлении.';
+    }
+    var cur=C.S[st.s];
+    if(!cur)return 'Здравствуйте, Илья! Хотел(а) бы получить консультацию по услугам VAINERVISA.';
+    var m='Здравствуйте, Илья! Меня интересует: '+cur.t.charAt(0).toLowerCase()+cur.t.slice(1)+'.';
+    if(cur.l&&st.o&&st.o!=='Пока не знаю')m+=' '+cur.l+': '+st.o+'.';
+    return m+' Хотелось бы узнать подробнее.';
+  }
   function render(){
-    var cur=S[st.s]||null;
+    var link=W+encodeURIComponent(msg());
+    q.querySelectorAll('.qsend,.qskip').forEach(function(a){a.href=link});
+    if(mode==='inner'){
+      q.querySelectorAll('[data-qi]').forEach(function(c){var i=+c.getAttribute('data-qi');c.querySelectorAll('[data-a]').forEach(function(b){b.classList.toggle('on',st.ans[i]===+b.getAttribute('data-a'))})});
+      return;
+    }
+    var cur=C.S[st.s];
     q.querySelectorAll('[data-step]').forEach(function(el){el.hidden=(+el.getAttribute('data-step')!==st.step)});
     q.querySelectorAll('[data-svc]').forEach(function(el){el.hidden=(+el.getAttribute('data-svc')!==st.s)});
-    $('.qbar').className='qbar st'+st.step; $('.qback').hidden=st.step<2;
+    $('.qback').hidden=st.step<2;
     q.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===st.s)});
     q.querySelectorAll('[data-o]').forEach(function(b){b.classList.toggle('on',b.textContent===st.o&&+b.parentNode.getAttribute('data-svc')===st.s)});
-    if(cur)$('.qta').placeholder=cur.ph;
-    var m='Здравствуйте, Илья! Хотел(а) бы получить консультацию.';
-    if(cur){m+='\nЧем помочь: '+cur.t;if(cur.l&&st.o)m+='\n'+cur.l+': '+st.o}
-    if(st.note)m+='\nДополнительно: '+st.note;
-    $('.qsend').href='https://wa.me/79046486597?text='+encodeURIComponent(m);
   }
-  function open(e){if(e)e.preventDefault();q.hidden=false;document.body.style.overflow='hidden';if(bub)bub.hidden=true;render()}
+  function open(e){if(e)e.preventDefault();q.hidden=false;document.body.style.overflow='hidden';render()}
   function close(){q.hidden=true;document.body.style.overflow=''}
   document.querySelectorAll('[data-open-quiz]').forEach(function(b){b.addEventListener('click',open)});
+  document.querySelectorAll('a[href="#contacts"]').forEach(function(a){if(!a.closest('nav')&&!a.closest('#contacts'))a.addEventListener('click',open)});
   $('.qx').addEventListener('click',close);
   q.addEventListener('click',function(e){if(e.target===q)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!q.hidden)close()});
-  q.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){st.s=+b.getAttribute('data-s');st.o='';st.step=S[st.s].o.length?2:3;render()})});
-  q.querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){st.o=b.textContent;st.step=3;render()})});
-  $('.qta').addEventListener('input',function(e){st.note=e.target.value;render()});
-  $('.qback').addEventListener('click',function(){var cur=S[st.s];st.step=(st.step===3&&cur&&!cur.o.length)?1:Math.max(1,st.step-1);render()});
+  if(mode==='inner'){
+    q.querySelectorAll('[data-qi] [data-a]').forEach(function(b){b.addEventListener('click',function(){var i=+b.parentNode.getAttribute('data-qi'),a=+b.getAttribute('data-a');st.ans[i]=(st.ans[i]===a?null:a);render()})});
+  } else {
+    q.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){st.s=+b.getAttribute('data-s');st.o='';st.step=C.S[st.s].o.length?2:3;render()})});
+    q.querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){st.o=(st.o===b.textContent?'':b.textContent);render()})});
+    $('.qback').addEventListener('click',function(){st.step=1;render()});
+  }
 })();
 </script>
 </body>
