@@ -319,6 +319,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <div class="qfoot"><a href="#" class="qsend" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Продолжить в WhatsApp</a><a class="qskip" href="#" target="_blank" rel="noopener">Написать сразу, без ответов</a><p class="qs" style="text-align:center;margin-top:10px">Откроется WhatsApp с готовым сообщением — его можно изменить перед отправкой.</p></div></div></div>
 <script>
 (function(){
+  var bg=document.querySelector('.burger'),hd=document.querySelector('.hdr');
+  if(bg&&hd){bg.addEventListener('click',function(){var o=hd.classList.toggle('open');bg.setAttribute('aria-expanded',o?'true':'false')});
+    hd.querySelectorAll('.topnav a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open');bg.setAttribute('aria-expanded','false')})})}
   var tb=document.getElementById('tgbar');
   if(tb){try{if(localStorage.getItem('vv_tgbar'))tb.hidden=true}catch(e){}
     var tx=tb.querySelector('[data-close-tg]');if(tx)tx.addEventListener('click',function(){tb.hidden=true;try{localStorage.setItem('vv_tgbar','1')}catch(e){}})}
