@@ -299,6 +299,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       $('.qback').addEventListener('click',function(){st.step=1;render()});
     }
   }
+  var wd=document.getElementById('wa-direct');
+  if(wd){var h=wd.getAttribute('data-href');document.querySelectorAll('a[href="#contacts"]').forEach(function(a){if(a.closest('nav')||a.closest('#contacts'))return;a.href=h;a.target='_blank';a.rel='noopener'})}
   var qs=document.querySelectorAll('.qwrap'); if(!qs.length) return;
   qs.forEach(setup);
   var main=document.getElementById('quiz');

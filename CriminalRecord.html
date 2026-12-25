@@ -246,10 +246,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
 </div>
 
-<div class="qwrap" id="quiz" data-mode="inner" data-cfg='{"svc": "справка о несудимости", "qs": [{"q": "Нужен электронный документ или оригинал?", "o": [["Электронный", "Нужна электронная справка."], ["Оригинал на бумаге", "Нужен оригинал на бумаге."], ["Пока не знаю", ""]]}], "end": null}' hidden role="dialog" aria-label="Справка о несудимости"><div class="qbox">
-<div class="qhead"><p class="qk">Справка о несудимости</p><button type="button" aria-label="Закрыть" class="qx">×</button></div>
-<h3 class="qh">Нужен электронный документ или оригинал?</h3><div class="chips" data-qi="0"><button type="button" class="chip" data-a="0">Электронный</button><button type="button" class="chip" data-a="1">Оригинал на бумаге</button><button type="button" class="chip" data-a="2">Пока не знаю</button></div>
-<div class="qfoot"><a href="#" class="qsend" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Продолжить в WhatsApp</a><a class="qskip" href="#" target="_blank" rel="noopener">Написать сразу, без ответов</a><p class="qs" style="text-align:center;margin-top:10px">Откроется WhatsApp с готовым сообщением — его можно изменить перед отправкой.</p></div></div></div>
+
+<i id="wa-direct" hidden data-href="https://wa.me/79046486597?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%BB%D1%8C%D1%8F%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%BE%20%D0%BD%D0%B5%D1%81%D1%83%D0%B4%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8.%20%D0%A5%D0%BE%D1%82%D0%B5%D0%BB%D0%BE%D1%81%D1%8C%20%D0%B1%D1%8B%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%2C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F."></i>
 <script>
 (function(){
   var bg=document.querySelector('.burger'),hd=document.querySelector('.hdr');
@@ -323,6 +321,8 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
       $('.qback').addEventListener('click',function(){st.step=1;render()});
     }
   }
+  var wd=document.getElementById('wa-direct');
+  if(wd){var h=wd.getAttribute('data-href');document.querySelectorAll('a[href="#contacts"]').forEach(function(a){if(a.closest('nav')||a.closest('#contacts'))return;a.href=h;a.target='_blank';a.rel='noopener'})}
   var qs=document.querySelectorAll('.qwrap'); if(!qs.length) return;
   qs.forEach(setup);
   var main=document.getElementById('quiz');
