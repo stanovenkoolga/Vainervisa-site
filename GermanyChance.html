@@ -203,10 +203,10 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <section id="price" style="border-top: 1px solid rgba(255,255,255,0.1); background: #121110">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="margin: 0; font-size: 40px; font-weight: 600">Стоимость сопровождения</h2>
-<div style="border: 1px solid rgba(200,169,126,0.5); padding: 32px; display: flex; flex-direction: column; gap: 10px; max-width: 560px"><span style="font-size: 15px; color: #D2CDC4">Стоимость сопровождения</span><span style="font-size: 44px; font-weight: 600; color: #C8A97E">на консультации</span><span style="font-size: 15px; color: #B3AEA5">зависит от вашей ситуации и состава семьи</span></div>
+<div style="border: 1px solid rgba(200,169,126,0.5); padding: 32px; display: flex; flex-direction: column; gap: 10px; max-width: 560px"><span style="font-size: 44px; font-weight: 600; color: #C8A97E">на консультации</span><span style="font-size: 15px; color: #B3AEA5">зависит от вашей ситуации и состава семьи</span></div>
 </div>
 </section>
-<section id="docs-help" style="border-top: 1px solid rgba(255,255,255,0.1)"><div style="max-width: 1240px; margin: 0 auto; padding: 36px 32px"><div style="border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 20px 24px; background: rgba(255,255,255,0.02); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center"><p style="margin: 0; flex: 1 1 480px; font-size: 16px; line-height: 1.65; color: #E2DED6">Перед началом работы оценим вашу ситуацию и подскажем, какие документы нужны именно вам. Поможем подготовить комплект для подачи, а при необходимости — получить справки, переводы и апостили.</p><a href="#contacts" style="color: #C8A97E; font-weight: 600; font-size: 15px; white-space: nowrap">Оценить мою ситуацию →</a></div></div></section>
+<section id="docs-help" style="border-top: 1px solid rgba(255,255,255,0.1)"><div style="max-width: 1240px; margin: 0 auto; padding: 36px 32px"><div style="border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 20px 24px; background: rgba(255,255,255,0.02); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center"><p style="margin: 0; flex: 1 1 480px; font-size: 16px; line-height: 1.65; color: #E2DED6">Поможем собрать необходимые документы, получить недостающие справки, оформить переводы и апостили.</p><a href="#contacts" style="color: #C8A97E; font-weight: 600; font-size: 15px; white-space: nowrap">Оценить мою ситуацию →</a></div></div></section>
 <section style="border-top: 1px solid rgba(255,255,255,0.1)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 64px">
 <div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 28px"><h2 style="margin: 0; font-size: 40px; font-weight: 600">Условия</h2><ul class="l">
@@ -269,6 +269,21 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   var tb=document.getElementById('tgbar');
   if(tb){try{if(localStorage.getItem('vv_tgbar'))tb.hidden=true}catch(e){}
     var tx=tb.querySelector('[data-close-tg]');if(tx)tx.addEventListener('click',function(){tb.hidden=true;try{localStorage.setItem('vv_tgbar','1')}catch(e){}})}
+
+  (function(){
+    var bar=document.querySelector('.ptabs[data-tabs]');if(!bar)return;
+    var links=[].slice.call(bar.querySelectorAll('a[href^="#"]'));var secs=[].slice.call(document.querySelectorAll('[data-prog]'));
+    var ON='background:#C8A97E;color:#0B0B0B;border:1px solid #C8A97E;font-weight:600';
+    function show(id,scroll){if(!links.some(function(a){return a.getAttribute('href')==='#'+id}))id=links[0].getAttribute('href').slice(1);
+      secs.forEach(function(x){x.style.display=x.getAttribute('data-prog')===id?'':'none'});
+      links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.style.cssText=a.getAttribute('data-base')+(on?';'+ON:'');a.setAttribute('aria-selected',on?'true':'false')});
+      if(scroll){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}}
+    links.forEach(function(a){a.setAttribute('data-base',a.style.cssText);a.setAttribute('role','tab');
+      a.addEventListener('click',function(e){e.preventDefault();var id=a.getAttribute('href').slice(1);show(id,true);try{history.replaceState(null,'','#'+id)}catch(_){}})});
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){if(bar.contains(a))return;var id=a.getAttribute('href').slice(1);
+      if(secs.some(function(x){return x.getAttribute('data-prog')===id})){a.addEventListener('click',function(e){e.preventDefault();show(id,true)})}});
+    show((location.hash||'').slice(1),false);
+  })();
   var W='https://wa.me/79046486597?text=';
   function setup(q){
     var C=JSON.parse(q.getAttribute('data-cfg')); var mode=q.getAttribute('data-mode');
