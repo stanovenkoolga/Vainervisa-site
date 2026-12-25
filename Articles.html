@@ -150,7 +150,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .bubble{bottom:calc(76px + env(safe-area-inset-bottom))!important;left:12px!important}
 }
 </style>
-<style>.qbox{max-height:88vh;overflow-y:auto}.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}.qhead .qk{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#C8A97E;font-weight:600;line-height:1.4}.qbox .qh{margin:16px 0 10px}.qfoot{margin-top:18px}.qskip{display:block;margin-top:12px;text-align:center;font-size:14px;color:#C8A97E;text-decoration:underline;text-underline-offset:3px}.qback{margin-top:10px}#tgbar{background:#13212a;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}#tgbar>div{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#tgbar b{font-weight:600}#tgbar span{color:#C9D3D8;flex:1 1 320px}#tgbar a{color:#7FC8F0;font-weight:600;white-space:nowrap}#tgbar button{background:none;border:0;color:#C9D3D8;font-size:20px;cursor:pointer;margin-left:auto;padding:0 4px}@media(max-width:640px){#tgbar span{display:none}#tgbar>div{padding:8px 14px}}</style>
+<style>.qinp{margin-top:10px}.qinp input{width:100%;box-sizing:border-box;background:#0E0E0D;border:1px solid rgba(255,255,255,0.2);border-radius:10px;color:#F2EFE9;padding:12px 14px;font:inherit;font-size:15px}.qbox{max-height:88vh;overflow-y:auto}.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}.qhead .qk{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#C8A97E;font-weight:600;line-height:1.4}.qbox .qh{margin:16px 0 10px}.qfoot{margin-top:18px}.qskip{display:block;margin-top:12px;text-align:center;font-size:14px;color:#C8A97E;text-decoration:underline;text-underline-offset:3px}.qback{margin-top:10px}#tgbar{background:#13212a;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}#tgbar>div{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#tgbar b{font-weight:600}#tgbar span{color:#C9D3D8;flex:1 1 320px}#tgbar a{color:#7FC8F0;font-weight:600;white-space:nowrap}#tgbar button{background:none;border:0;color:#C9D3D8;font-size:20px;cursor:pointer;margin-left:auto;padding:0 4px}@media(max-width:640px){#tgbar span{display:none}#tgbar>div{padding:8px 14px}}</style>
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -216,55 +216,71 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
 
 </div>
+
+<div class="qwrap" id="quiz" data-mode="main" data-cfg='{"S": [{"t": "Оформить ВНЖ", "q": "Какую страну вы рассматриваете?", "l": "Страна", "o": ["Испания", "Словения", "Хорватия", "Франция", "Италия", "Португалия", "Черногория", "Сербия", "Германия", "Венгрия", "Армения", "Грузия", "Пока не знаю"]}, {"t": "Получить визу", "q": "В какую страну вам нужна виза?", "l": "Виза", "o": ["Шенген", "США", "Великобритания", "Канада", "Южная Корея", "Япония", "Таиланд", "Черногория", "Албания", "Пока не знаю"]}, {"t": "Оформить документы или воспользоваться дополнительными услугами", "q": "Что вам необходимо?", "l": "Услуга", "o": ["Справка о несудимости", "Документы из России", "Загранпаспорт", "Международный брак", "Банковская карта", "Открытие компании", "Пока не знаю"]}, {"t": "Получить гражданство", "q": "Какое гражданство вас интересует?", "l": "Гражданство", "o": ["Армения", "Вануату", "Пока не знаю"]}, {"t": "Подобрать страну для переезда", "q": "Какое у вас гражданство?", "l": "Моё гражданство", "o": ["Россия", "Беларусь", "Казахстан", "Другое"]}, {"t": "Другой вопрос", "q": null, "l": "", "o": []}]}' hidden role="dialog" aria-label="Чем мы можем вам помочь?"><div class="qbox">
+<div class="qhead"><p class="qk">Чем мы можем вам помочь?</p><button type="button" aria-label="Закрыть" class="qx">×</button></div>
+<div data-step="1"><div class="chips"><button type="button" class="chip" data-s="0">Оформить ВНЖ</button><button type="button" class="chip" data-s="1">Получить визу</button><button type="button" class="chip" data-s="2">Оформить документы или воспользоваться дополнительными услугами</button><button type="button" class="chip" data-s="3">Получить гражданство</button><button type="button" class="chip" data-s="4">Подобрать страну для переезда</button><button type="button" class="chip" data-s="5">Другой вопрос</button></div></div>
+<div data-step="2" hidden><div data-svc="0" hidden><h3 class="qh">Какую страну вы рассматриваете?</h3><div class="chips" data-svc="0"><button type="button" class="chip" data-o>Испания</button><button type="button" class="chip" data-o>Словения</button><button type="button" class="chip" data-o>Хорватия</button><button type="button" class="chip" data-o>Франция</button><button type="button" class="chip" data-o>Италия</button><button type="button" class="chip" data-o>Португалия</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Сербия</button><button type="button" class="chip" data-o>Германия</button><button type="button" class="chip" data-o>Венгрия</button><button type="button" class="chip" data-o>Армения</button><button type="button" class="chip" data-o>Грузия</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="1" hidden><h3 class="qh">В какую страну вам нужна виза?</h3><div class="chips" data-svc="1"><button type="button" class="chip" data-o>Шенген</button><button type="button" class="chip" data-o>США</button><button type="button" class="chip" data-o>Великобритания</button><button type="button" class="chip" data-o>Канада</button><button type="button" class="chip" data-o>Южная Корея</button><button type="button" class="chip" data-o>Япония</button><button type="button" class="chip" data-o>Таиланд</button><button type="button" class="chip" data-o>Черногория</button><button type="button" class="chip" data-o>Албания</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="2" hidden><h3 class="qh">Что вам необходимо?</h3><div class="chips" data-svc="2"><button type="button" class="chip" data-o>Справка о несудимости</button><button type="button" class="chip" data-o>Документы из России</button><button type="button" class="chip" data-o>Загранпаспорт</button><button type="button" class="chip" data-o>Международный брак</button><button type="button" class="chip" data-o>Банковская карта</button><button type="button" class="chip" data-o>Открытие компании</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="3" hidden><h3 class="qh">Какое гражданство вас интересует?</h3><div class="chips" data-svc="3"><button type="button" class="chip" data-o>Армения</button><button type="button" class="chip" data-o>Вануату</button><button type="button" class="chip" data-o>Пока не знаю</button></div></div><div data-svc="4" hidden><h3 class="qh">Какое у вас гражданство?</h3><div class="chips" data-svc="4"><button type="button" class="chip" data-o>Россия</button><button type="button" class="chip" data-o>Беларусь</button><button type="button" class="chip" data-o>Казахстан</button><button type="button" class="chip" data-o>Другое</button></div></div></div>
+<div class="qfoot"><a href="#" class="qsend" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Продолжить в WhatsApp</a><a class="qskip" href="#" target="_blank" rel="noopener">Написать сразу, без ответов</a><p class="qs" style="text-align:center;margin-top:10px">Откроется WhatsApp с готовым сообщением — его можно изменить перед отправкой.</p><button class="qback" type="button" hidden>← Назад</button></div>
+</div></div>
 <script>
 (function(){
   var tb=document.getElementById('tgbar');
   if(tb){try{if(localStorage.getItem('vv_tgbar'))tb.hidden=true}catch(e){}
     var tx=tb.querySelector('[data-close-tg]');if(tx)tx.addEventListener('click',function(){tb.hidden=true;try{localStorage.setItem('vv_tgbar','1')}catch(e){}})}
-  var q=document.getElementById('quiz'); if(!q) return;
-  var C=JSON.parse(q.getAttribute('data-cfg')); var mode=q.getAttribute('data-mode');
   var W='https://wa.me/79046486597?text=';
-  function $(x){return q.querySelector(x)}
-  var st={step:1,s:-1,o:'',ans:{}};
-  function msg(){
-    if(mode==='inner'){
-      var m='Здравствуйте, Илья! Меня интересует '+C.svc+'.';
-      C.qs.forEach(function(x,i){var a=st.ans[i];if(a!=null&&x.o[a][1])m+=' '+x.o[a][1]});
-      return m+' Хотелось бы узнать подробнее об оформлении.';
+  function setup(q){
+    var C=JSON.parse(q.getAttribute('data-cfg')); var mode=q.getAttribute('data-mode');
+    function $(x){return q.querySelector(x)}
+    var st={step:1,s:-1,o:'',ans:{},inp:{}};
+    function msg(){
+      if(mode==='inner'){
+        var m='Здравствуйте, Илья! Меня интересует '+C.svc+'.';
+        C.qs.forEach(function(x,i){var a=st.ans[i];if(a==null)return;var o=x.o[a];
+          if(o[2]==='inp'&&st.inp[i])m+=' Гражданство: '+st.inp[i]+'.';else if(o[1])m+=' '+o[1]});
+        return m+' '+(C.end||'Хотелось бы узнать подробнее об оформлении.');
+      }
+      var cur=C.S[st.s];
+      if(!cur)return 'Здравствуйте, Илья! Хотел(а) бы получить консультацию по услугам VAINERVISA.';
+      var m='Здравствуйте, Илья! Меня интересует: '+cur.t.charAt(0).toLowerCase()+cur.t.slice(1)+'.';
+      if(cur.l&&st.o&&st.o!=='Пока не знаю')m+=' '+cur.l+': '+st.o+'.';
+      return m+' Хотелось бы узнать подробнее.';
     }
-    var cur=C.S[st.s];
-    if(!cur)return 'Здравствуйте, Илья! Хотел(а) бы получить консультацию по услугам VAINERVISA.';
-    var m='Здравствуйте, Илья! Меня интересует: '+cur.t.charAt(0).toLowerCase()+cur.t.slice(1)+'.';
-    if(cur.l&&st.o&&st.o!=='Пока не знаю')m+=' '+cur.l+': '+st.o+'.';
-    return m+' Хотелось бы узнать подробнее.';
-  }
-  function render(){
-    var link=W+encodeURIComponent(msg());
-    q.querySelectorAll('.qsend,.qskip').forEach(function(a){a.href=link});
-    if(mode==='inner'){
-      q.querySelectorAll('[data-qi]').forEach(function(c){var i=+c.getAttribute('data-qi');c.querySelectorAll('[data-a]').forEach(function(b){b.classList.toggle('on',st.ans[i]===+b.getAttribute('data-a'))})});
-      return;
+    function render(){
+      var link=W+encodeURIComponent(msg());
+      q.querySelectorAll('.qsend,.qskip').forEach(function(a){a.href=link});
+      if(mode==='inner'){
+        q.querySelectorAll('[data-qi]').forEach(function(c){var i=+c.getAttribute('data-qi');c.querySelectorAll('[data-a]').forEach(function(b){b.classList.toggle('on',st.ans[i]===+b.getAttribute('data-a'))});
+          var inp=q.querySelector('[data-inp="'+i+'"]');if(inp){var a=st.ans[i];inp.hidden=!(a!=null&&C.qs[i].o[a][2]==='inp')}});
+        return;
+      }
+      q.querySelectorAll('[data-step]').forEach(function(el){el.hidden=(+el.getAttribute('data-step')!==st.step)});
+      q.querySelectorAll('[data-svc]').forEach(function(el){el.hidden=(+el.getAttribute('data-svc')!==st.s)});
+      $('.qback').hidden=st.step<2;
+      q.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===st.s)});
+      q.querySelectorAll('[data-o]').forEach(function(b){b.classList.toggle('on',b.textContent===st.o&&+b.parentNode.getAttribute('data-svc')===st.s)});
     }
-    var cur=C.S[st.s];
-    q.querySelectorAll('[data-step]').forEach(function(el){el.hidden=(+el.getAttribute('data-step')!==st.step)});
-    q.querySelectorAll('[data-svc]').forEach(function(el){el.hidden=(+el.getAttribute('data-svc')!==st.s)});
-    $('.qback').hidden=st.step<2;
-    q.querySelectorAll('[data-s]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-s')===st.s)});
-    q.querySelectorAll('[data-o]').forEach(function(b){b.classList.toggle('on',b.textContent===st.o&&+b.parentNode.getAttribute('data-svc')===st.s)});
+    q._open=function(e){if(e)e.preventDefault();document.querySelectorAll('.qwrap').forEach(function(w){w.hidden=true});q.hidden=false;document.body.style.overflow='hidden';render()};
+    function close(){q.hidden=true;document.body.style.overflow=''}
+    $('.qx').addEventListener('click',close);
+    q.addEventListener('click',function(e){if(e.target===q)close()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!q.hidden)close()});
+    if(mode==='inner'){
+      q.querySelectorAll('[data-qi] [data-a]').forEach(function(b){b.addEventListener('click',function(){var i=+b.parentNode.getAttribute('data-qi'),a=+b.getAttribute('data-a');st.ans[i]=(st.ans[i]===a?null:a);render();var inp=q.querySelector('[data-inp="'+i+'"]');if(inp&&!inp.hidden)inp.querySelector('input').focus()})});
+      q.querySelectorAll('[data-inp] input').forEach(function(el){el.addEventListener('input',function(){st.inp[+el.parentNode.getAttribute('data-inp')]=el.value.trim();render()})});
+    } else {
+      q.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){st.s=+b.getAttribute('data-s');st.o='';st.step=C.S[st.s].o.length?2:3;render()})});
+      q.querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){st.o=(st.o===b.textContent?'':b.textContent);render()})});
+      $('.qback').addEventListener('click',function(){st.step=1;render()});
+    }
   }
-  function open(e){if(e)e.preventDefault();q.hidden=false;document.body.style.overflow='hidden';render()}
-  function close(){q.hidden=true;document.body.style.overflow=''}
-  document.querySelectorAll('[data-open-quiz]').forEach(function(b){b.addEventListener('click',open)});
-  document.querySelectorAll('a[href="#contacts"]').forEach(function(a){if(!a.closest('nav')&&!a.closest('#contacts'))a.addEventListener('click',open)});
-  $('.qx').addEventListener('click',close);
-  q.addEventListener('click',function(e){if(e.target===q)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!q.hidden)close()});
-  if(mode==='inner'){
-    q.querySelectorAll('[data-qi] [data-a]').forEach(function(b){b.addEventListener('click',function(){var i=+b.parentNode.getAttribute('data-qi'),a=+b.getAttribute('data-a');st.ans[i]=(st.ans[i]===a?null:a);render()})});
-  } else {
-    q.querySelectorAll('[data-s]').forEach(function(b){b.addEventListener('click',function(){st.s=+b.getAttribute('data-s');st.o='';st.step=C.S[st.s].o.length?2:3;render()})});
-    q.querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){st.o=(st.o===b.textContent?'':b.textContent);render()})});
-    $('.qback').addEventListener('click',function(){st.step=1;render()});
+  var qs=document.querySelectorAll('.qwrap'); if(!qs.length) return;
+  qs.forEach(setup);
+  var main=document.getElementById('quiz');
+  document.querySelectorAll('[data-open]').forEach(function(a){var t=document.getElementById(a.getAttribute('data-open'));if(t)a.addEventListener('click',function(e){t._open(e)})});
+  if(main){
+    document.querySelectorAll('[data-open-quiz]').forEach(function(b){b.addEventListener('click',function(e){main._open(e)})});
+    document.querySelectorAll('a[href="#contacts"]').forEach(function(a){if(!a.closest('nav')&&!a.closest('#contacts')&&!a.hasAttribute('data-open'))a.addEventListener('click',function(e){main._open(e)})});
   }
 })();
 </script>
