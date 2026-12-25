@@ -243,23 +243,24 @@ details{border-radius:0}
 
 </div>
 
-<div class="qwrap" id="quiz" hidden role="dialog" aria-label="Бесплатная консультация">
+<div class="qwrap" id="quiz" data-cfg='{"svc": "Виза в Великобританию — подача из Черногории", "l1": "Гражданство", "l2": "ВНЖ Черногории", "l3": "Визовые отказы", "ln": "Доп. информация", "W": ["Россия", "Беларусь", "Казахстан", "Другое"], "P": ["Да — работа", "Да — бизнес или ИП", "Да — недвижимость", "Да — другое основание", "Нет"], "R": ["Нет", "Да"]}' hidden role="dialog" aria-label="Бесплатная консультация">
 <div class="qbox">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p class="qk">Бесплатная консультация · шаг <span class="qstep">1</span> из 3</p></div><button type="button" aria-label="Закрыть" class="qx">×</button></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p class="qk">Бесплатная консультация · шаг <span class="qstep">1</span> из 3</p><p class="qs" style="margin:6px 0 0">Виза в Великобританию — подача из Черногории</p></div><button type="button" aria-label="Закрыть" class="qx">×</button></div>
 <div class="qbar st1"><i></i></div>
-<div data-step="1"><h3 class="qh">Куда хотите переехать?</h3><div class="chips"><button class="chip" type="button" data-q1="0">Испания</button><button class="chip" type="button" data-q1="1">Черногория</button><button class="chip" type="button" data-q1="2">Сербия</button><button class="chip" type="button" data-q1="3">Словения</button><button class="chip" type="button" data-q1="4">Другая страна ЕС</button><button class="chip" type="button" data-q1="5">Армения или Грузия</button><button class="chip" type="button" data-q1="6">Нужна виза</button><button class="chip" type="button" data-q1="7">Пока не знаю</button></div></div>
-<div data-step="2" hidden><h3 class="qh">Кто едет?</h3><div class="chips"><button class="chip" type="button" data-q2="0">Еду один / одна</button><button class="chip" type="button" data-q2="1">Вдвоём</button><button class="chip" type="button" data-q2="2">Семья с детьми</button><button class="chip" type="button" data-q2="3">Другое</button></div></div>
-<div data-step="3" hidden><h3 class="qh">Расскажите о вашей ситуации</h3><p class="qs">Гражданство, где вы сейчас, работа или доход, сроки — всё, что важно.</p><textarea class="qta" rows="4" placeholder="Например: гражданство РФ, живу в Москве, работаю удалённо, хотим переехать летом" ></textarea>
+<div data-step="1"><h3 class="qh">Ваше гражданство</h3><div class="chips"><button class="chip" type="button" data-q1="0">Россия</button><button class="chip" type="button" data-q1="1">Беларусь</button><button class="chip" type="button" data-q1="2">Казахстан</button><button class="chip" type="button" data-q1="3">Другое</button></div></div>
+<div data-step="2" hidden><h3 class="qh">Есть ли у вас ВНЖ Черногории?</h3><p class="qs">Если есть — на каком основании. От этого зависит выбор страны подачи.</p><div class="chips"><button class="chip" type="button" data-q2="0">Да — работа</button><button class="chip" type="button" data-q2="1">Да — бизнес или ИП</button><button class="chip" type="button" data-q2="2">Да — недвижимость</button><button class="chip" type="button" data-q2="3">Да — другое основание</button><button class="chip" type="button" data-q2="4">Нет</button></div></div>
+<div data-step="3" hidden><h3 class="qh">Были ли ранее визовые отказы?</h3><div class="chips"><button class="chip" type="button" data-q3="0">Нет</button><button class="chip" type="button" data-q3="1">Да</button></div><h3 class="qh" style="margin-top:18px">Дополнительная информация</h3><textarea class="qta" rows="4" placeholder="Страна поездки, предполагаемые даты, кто едет…" ></textarea>
 <a href="https://api.whatsapp.com/send?phone=79046486597" target="_blank" rel="noopener" target="_blank" rel="noopener" class="qsend"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Отправить Илье в WhatsApp</a>
 <p class="qs" style="text-align:center">Откроется WhatsApp с готовым сообщением — останется нажать «Отправить».</p></div>
 <button class="qback" type="button" hidden>← Назад</button>
 </div></div>
 <script>
 (function(){
-  var W=['Испания','Черногория','Сербия','Словения','Другая страна ЕС','Армения или Грузия','Нужна виза','Пока не знаю'];
-  var P=['Еду один / одна','Вдвоём','Семья с детьми','Другое'];
-  var st={step:1,where:'',who:'',note:''};
   var q=document.getElementById('quiz');
+  var C={svc:'',l1:'Куда',l2:'Кто едет',l3:'',ln:'Ситуация',W:['Испания','Черногория','Сербия','Словения','Другая страна ЕС','Армения или Грузия','Нужна виза','Пока не знаю'],P:['Еду один / одна','Вдвоём','Семья с детьми','Другое'],R:[]};
+  try{var d=q.getAttribute('data-cfg');if(d)C=JSON.parse(d)}catch(e){}
+  var W=C.W,P=C.P,R=C.R||[];
+  var st={step:1,where:'',who:'',ref:'',note:''};
   function $(s){return q.querySelector(s)}
   function render(){
     q.querySelectorAll('[data-step]').forEach(function(el){el.hidden=(+el.getAttribute('data-step')!==st.step)});
@@ -268,7 +269,8 @@ details{border-radius:0}
     $('.qback').hidden=st.step<2;
     q.querySelectorAll('[data-q1]').forEach(function(b){b.classList.toggle('on',W[+b.getAttribute('data-q1')]===st.where)});
     q.querySelectorAll('[data-q2]').forEach(function(b){b.classList.toggle('on',P[+b.getAttribute('data-q2')]===st.who)});
-    var msg='Здравствуйте, Илья! Хочу бесплатную консультацию (заявка с сайта VAINERVISA).\nКуда: '+(st.where||'—')+'\nКто едет: '+(st.who||'—')+'\nСитуация: '+(st.note||'—');
+    q.querySelectorAll('[data-q3]').forEach(function(b){b.classList.toggle('on',R[+b.getAttribute('data-q3')]===st.ref)});
+    var msg='Здравствуйте, Илья! Хочу бесплатную консультацию (заявка с сайта VAINERVISA).'+(C.svc?'\nУслуга: '+C.svc:'')+'\n'+C.l1+': '+(st.where||'—')+'\n'+C.l2+': '+(st.who||'—')+(R.length?'\n'+C.l3+': '+(st.ref||'—'):'')+'\n'+C.ln+': '+(st.note||'—');
     $('.qsend').href='https://api.whatsapp.com/send?phone=79046486597&text='+encodeURIComponent(msg);
   }
   function open(e){if(e)e.preventDefault();q.hidden=false;document.body.style.overflow='hidden';var b=document.getElementById('bubble');if(b)b.hidden=true;render()}
@@ -279,6 +281,7 @@ details{border-radius:0}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!q.hidden)close()});
   q.querySelectorAll('[data-q1]').forEach(function(b){b.addEventListener('click',function(){st.where=W[+b.getAttribute('data-q1')];st.step=2;render()})});
   q.querySelectorAll('[data-q2]').forEach(function(b){b.addEventListener('click',function(){st.who=P[+b.getAttribute('data-q2')];st.step=3;render()})});
+  q.querySelectorAll('[data-q3]').forEach(function(b){b.addEventListener('click',function(){st.ref=R[+b.getAttribute('data-q3')];render()})});
   $('.qta').addEventListener('input',function(e){st.note=e.target.value;render()});
   $('.qback').addEventListener('click',function(){st.step=Math.max(1,st.step-1);render()});
   var bub=document.getElementById('bubble');

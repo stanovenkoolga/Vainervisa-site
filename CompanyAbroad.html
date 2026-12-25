@@ -238,10 +238,11 @@ details{border-radius:0}
 </div></div>
 <script>
 (function(){
-  var W=['Испания','Черногория','Сербия','Словения','Другая страна ЕС','Армения или Грузия','Нужна виза','Пока не знаю'];
-  var P=['Еду один / одна','Вдвоём','Семья с детьми','Другое'];
-  var st={step:1,where:'',who:'',note:''};
   var q=document.getElementById('quiz');
+  var C={svc:'',l1:'Куда',l2:'Кто едет',l3:'',ln:'Ситуация',W:['Испания','Черногория','Сербия','Словения','Другая страна ЕС','Армения или Грузия','Нужна виза','Пока не знаю'],P:['Еду один / одна','Вдвоём','Семья с детьми','Другое'],R:[]};
+  try{var d=q.getAttribute('data-cfg');if(d)C=JSON.parse(d)}catch(e){}
+  var W=C.W,P=C.P,R=C.R||[];
+  var st={step:1,where:'',who:'',ref:'',note:''};
   function $(s){return q.querySelector(s)}
   function render(){
     q.querySelectorAll('[data-step]').forEach(function(el){el.hidden=(+el.getAttribute('data-step')!==st.step)});
@@ -250,7 +251,8 @@ details{border-radius:0}
     $('.qback').hidden=st.step<2;
     q.querySelectorAll('[data-q1]').forEach(function(b){b.classList.toggle('on',W[+b.getAttribute('data-q1')]===st.where)});
     q.querySelectorAll('[data-q2]').forEach(function(b){b.classList.toggle('on',P[+b.getAttribute('data-q2')]===st.who)});
-    var msg='Здравствуйте, Илья! Хочу бесплатную консультацию (заявка с сайта VAINERVISA).\nКуда: '+(st.where||'—')+'\nКто едет: '+(st.who||'—')+'\nСитуация: '+(st.note||'—');
+    q.querySelectorAll('[data-q3]').forEach(function(b){b.classList.toggle('on',R[+b.getAttribute('data-q3')]===st.ref)});
+    var msg='Здравствуйте, Илья! Хочу бесплатную консультацию (заявка с сайта VAINERVISA).'+(C.svc?'\nУслуга: '+C.svc:'')+'\n'+C.l1+': '+(st.where||'—')+'\n'+C.l2+': '+(st.who||'—')+(R.length?'\n'+C.l3+': '+(st.ref||'—'):'')+'\n'+C.ln+': '+(st.note||'—');
     $('.qsend').href='https://api.whatsapp.com/send?phone=79046486597&text='+encodeURIComponent(msg);
   }
   function open(e){if(e)e.preventDefault();q.hidden=false;document.body.style.overflow='hidden';var b=document.getElementById('bubble');if(b)b.hidden=true;render()}
@@ -261,6 +263,7 @@ details{border-radius:0}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!q.hidden)close()});
   q.querySelectorAll('[data-q1]').forEach(function(b){b.addEventListener('click',function(){st.where=W[+b.getAttribute('data-q1')];st.step=2;render()})});
   q.querySelectorAll('[data-q2]').forEach(function(b){b.addEventListener('click',function(){st.who=P[+b.getAttribute('data-q2')];st.step=3;render()})});
+  q.querySelectorAll('[data-q3]').forEach(function(b){b.addEventListener('click',function(){st.ref=R[+b.getAttribute('data-q3')];render()})});
   $('.qta').addEventListener('input',function(e){st.note=e.target.value;render()});
   $('.qback').addEventListener('click',function(){st.step=Math.max(1,st.step-1);render()});
   var bub=document.getElementById('bubble');
