@@ -153,6 +153,19 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </style>
 <style>.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}.brow{background:#151412;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}.brow b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#C8A97E;font-weight:600}.brow span{font-size:15px;line-height:1.55;color:#D6D2CA}@media(max-width:640px){#brief>div{padding:32px 16px!important}}</style>
 <style>.qwrap{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif}.qwrap button,.qwrap input,.qwrap textarea{font-family:inherit}#tgbar{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif}.qinp{margin-top:10px}.qinp input{width:100%;box-sizing:border-box;background:#0E0E0D;border:1px solid rgba(255,255,255,0.2);border-radius:10px;color:#F2EFE9;padding:12px 14px;font:inherit;font-size:15px}.qbox{max-height:88vh;overflow-y:auto}.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}.qhead .qk{margin:0;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#C8A97E;font-weight:600;line-height:1.4}.qbox .qh{margin:16px 0 10px}.qfoot{margin-top:18px}.qskip{display:block;margin-top:12px;text-align:center;font-size:14px;color:#C8A97E;text-decoration:underline;text-underline-offset:3px}.qback{margin-top:10px}#tgbar{background:#13212a;border-bottom:1px solid rgba(255,255,255,0.08);font-size:14px}#tgbar>div{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#tgbar b{font-weight:600}#tgbar span{color:#C9D3D8;flex:1 1 320px}#tgbar a{color:#7FC8F0;font-weight:600;white-space:nowrap}#tgbar button{background:none;border:0;color:#C9D3D8;font-size:20px;cursor:pointer;margin-left:auto;padding:0 4px}@media(max-width:640px){#tgbar span{display:none}#tgbar>div{padding:8px 14px}}</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115840616', 'ym');
+
+    ym(115840616, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115840616" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -343,5 +356,18 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   }
 })();
 </script>
+<script>(function(){
+  function g(n){try{if(window.ym)ym(115840616,'reachGoal',n,{page:location.pathname})}catch(_){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/wa\.me|whatsapp\.com/.test(h)){g('whatsapp');if(a.closest('.qwrap'))g('quiz_send')}
+    else if(/t\.me\//.test(h))g('telegram');
+    else if(/instagram\.com/.test(h))g('instagram');
+    else if(/^mailto:/.test(h))g('email');
+    else if(/^tel:/.test(h))g('phone');
+    if(a.hasAttribute('data-open')||a.hasAttribute('data-open-quiz')||(h==='#contacts'&&!a.closest('nav')&&!a.closest('#contacts')&&document.getElementById('quiz')))g('quiz_open');
+  },true);
+})();</script>
 </body>
 </html>
